@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Profile Card</title>
+  <style>
+    body { font-family: Arial; background: #f3f4f6; display: flex; justify-content: center; padding: 40px 15px; }
+    .card { background: white; padding: 30px; border-radius: 16px; width: 100%; max-width: 350px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #2563eb; background: #cbd5e1; }
+    .card h2 { margin: 15px 0 5px; }
+    .card p { color: #555; line-height: 1.5; }
+    a { display: inline-block; margin-top: 20px; color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% if profile.image_url %}
+      <img src="{{ profile.image_url }}" alt="Profile photo">
+    {% else %}
+      <img alt="No photo">
+    {% endif %}
+    <h2>{{ profile.name }}</h2>
+    <p>{{ profile.bio }}</p>
+    <a href="/">&larr; Create another card</a>
+  </div>
+</body>
+</html>
